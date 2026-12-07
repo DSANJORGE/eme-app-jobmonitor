@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 
 import '../core/config.dart';
@@ -768,9 +768,9 @@ class JobService extends ChangeNotifier {
       _stopping.add(jobId);
       notifyListeners();
       try {
-        final uri = Uri.parse(
-          _apiUrl,
-        ).resolve('stop.json').replace(queryParameters: {'jobid': jobId});
+        final uri = Uri.parse(_apiUrl)
+            .resolve('stop.json')
+            .replace(queryParameters: {'jobid': jobId});
         final response = await _client
             .get(
               uri,

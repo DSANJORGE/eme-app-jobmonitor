@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum JobStatus {
   newStatus('new', 'New', Color(0xFF64748B), Icons.fiber_new_rounded),
@@ -410,7 +410,9 @@ class AgentJob {
         json['role']?.toString() ??
         'Background Repeating Job';
 
-    final rp = (json['repeatperiod'] ?? json['repeatPeriod'])?.toString().trim();
+    final rp = (json['repeatperiod'] ?? json['repeatPeriod'])
+        ?.toString()
+        .trim();
     final repeatPeriod = (rp == null || rp.isEmpty || rp == 'null') ? null : rp;
 
     final statusStr =
